@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="fi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Ari Sipilä Oy</title>
+
+<style>
+body {
+  margin:0;
+  font-family: Arial;
+  background:#0b0b0b;
+  color:white;
+}
+
+/* HEADER */
+header {
+  background:#111;
+  padding:20px;
+  text-align:center;
+  font-size:24px;
+  font-weight:bold;
+}
+
+/* SEARCH */
+.search {
+  padding:20px;
+  text-align:center;
+}
+
+.search input {
+  padding:12px;
+  width:80%;
+  max-width:400px;
+  background:#222;
+  border:none;
+  color:white;
+  border-radius:8px;
+}
+
+/* AUTOT GRID */
+.cars {
+  display:flex;
+  flex-wrap:wrap;
+  gap:20px;
+  justify-content:center;
+  padding:20px;
+}
+
+.car {
+  background:#1a1a1a;
+  border-radius:12px;
+  width:280px;
+  overflow:hidden;
+  transition:0.3s;
+}
+
+.car:hover {
+  transform:scale(1.05);
+}
+
+.car img {
+  width:100%;
+  height:180px;
+  object-fit:cover;
+  filter:brightness(0.9);
+}
+
+.car h3 {
+  margin:10px;
+}
+
+.car a {
+  display:block;
+  text-align:center;
+  background:#e60000;
+  color:white;
+  padding:10px;
+  text-decoration:none;
+}
+
+/* RAHOITUS */
+.finance {
+  background:#111;
+  padding:30px;
+  text-align:center;
+}
+
+.finance input {
+  margin:5px;
+  padding:10px;
+  width:200px;
+  background:#222;
+  border:none;
+  color:white;
+}
+
+.finance button {
+  padding:10px 20px;
+  background:#e60000;
+  border:none;
+  color:white;
+  margin-top:10px;
+}
+
+#result {
+  margin-top:15px;
+  font-size:20px;
+}
+
+/* YHTEYSTIEDOT */
+.contact {
+  padding:30px;
+  text-align:center;
+}
+</style>
+</head>
+
+<body>
+
+<header>Ari Sipilä Oy</header>
+
+<!-- HAKU -->
+<div class="search">
+  <input type="text" id="search" placeholder="Hae autoa (esim BMW, Volvo)">
+</div>
+
+<!-- AUTOT -->
+<div class="cars" id="cars">
+
+<script>
+const cars = [
+{ name:"Mercedes-Benz C", link:"https://arisipila.fi/autot/mercedes-benz-c-15632965/" },
+{ name:"Opel Astra", link:"https://arisipila.fi/autot/opel-astra-15626822/" },
+{ name:"Dodge Ram", link:"https://arisipila.fi/autot/dodge-ram-15570445/" },
+{ name:"Volvo S90", link:"https://arisipila.fi/autot/volvo-s90-15570415/" },
+{ name:"Mercedes-Benz 280", link:"https://arisipila.fi/autot/mercedes-benz-280-15552076/" },
+{ name:"BMW 740", link:"https://arisipila.fi/autot/bmw-740-15507916/" },
+{ name:"Renault Arkana", link:"https://arisipila.fi/autot/renault-arkana-15503600/" },
+{ name:"Jeep Compass", link:"https://arisipila.fi/autot/jeep-compass-15401658/" },
+{ name:"Opel Astra", link:"https://arisipila.fi/autot/opel-astra-15428315/" },
+{ name:"Ford Focus", link:"https://arisipila.fi/autot/ford-focus-15427501/" },
+{ name:"Mercedes-Benz 420", link:"https://arisipila.fi/autot/mercedes-benz-420-14190894/" },
+{ name:"Mercedes-Benz R", link:"https://arisipila.fi/autot/mercedes-benz-r-15253606/" },
+{ name:"Ford Econoline", link:"https://arisipila.fi/autot/ford-econoline-1655929/" },
+{ name:"Mercedes-Benz S", link:"https://arisipila.fi/autot/mercedes-benz-s-15230601/" },
+{ name:"Chrysler PT Cruiser", link:"https://arisipila.fi/autot/chrysler-ptcruiser-13471816/" },
+{ name:"Toyota Corolla", link:"https://arisipila.fi/autot/toyota-corolla-14298369/" },
+{ name:"Fiat 500", link:"https://arisipila.fi/autot/fiat-500-15054419/" },
+{ name:"Mitsubishi Canter", link:"https://arisipila.fi/autot/mitsubishi-canter-2569295/" },
+{ name:"Triumph TR7", link:"https://arisipila.fi/autot/triumph-tr7-14548498/" },
+{ name:"Volvo 940", link:"https://arisipila.fi/autot/volvo-940-15039192/" },
+{ name:"Saab 9-5", link:"https://arisipila.fi/autot/saab-9-5-14801507/" },
+{ name:"Volvo 740", link:"https://arisipila.fi/autot/volvo-740-15054406/" },
+{ name:"Citroen C6", link:"https://arisipila.fi/autot/citroen-c6-14400393/" },
+{ name:"Mercedes-Benz S", link:"https://arisipila.fi/autot/mercedes-benz-s-14336848/" },
+{ name:"BMW 735", link:"https://arisipila.fi/autot/bmw-735-14356264/" },
+{ name:"Saab 900", link:"https://arisipila.fi/autot/saab-900-13931515/" }
+];
+
+function showCars(list) {
+  const container = document.getElementById("cars");
+  container.innerHTML = "";
+
+  list.forEach(car => {
+    container.innerHTML += `
+      <div class="car">
+        <img src="https://images.unsplash.com/photo-1494976388531-d1058494cdd8">
+        <h3>${car.name}</h3>
+        <a href="${car.link}" target="_blank">Katso auto</a>
+      </div>
+    `;
+  });
+}
+
+showCars(cars);
+
+document.getElementById("search").addEventListener("input", e => {
+  const value = e.target.value.toLowerCase();
+  const filtered = cars.filter(c => c.name.toLowerCase().includes(value));
+  showCars(filtered);
+});
+</script>
+
+</div>
+
+<!-- RAHOITUS -->
+<div class="finance">
+  <h2>Rahoituslaskuri</h2>
+  <input id="price" placeholder="Auton hinta">
+  <input id="down" placeholder="Käsiraha">
+  <input id="months" placeholder="Kuukaudet">
+  <br>
+  <button onclick="calc()">Laske</button>
+  <div id="result"></div>
+</div>
+
+<script>
+function calc(){
+  let p = price.value - down.value;
+  let r = 0.06/12;
+  let m = months.value;
+
+  let monthly = (p*r)/(1-Math.pow(1+r,-m));
+  result.innerText = "Kuukausierä: " + monthly.toFixed(2) + " €/kk";
+}
+</script>
+
+<!-- YHTEYSTIEDOT -->
+<div class="contact">
+  <h2>Yhteystiedot</h2>
+  <p>Arto Sipilä</p>
+  <p>Ari Sipilä</p>
+  <p>myynti@arisipila.fi</p>
+</div>
+
+</body>
+</html>
